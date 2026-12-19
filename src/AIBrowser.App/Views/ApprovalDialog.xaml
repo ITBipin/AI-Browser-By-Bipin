@@ -1,0 +1,46 @@
+<Window x:Class="AIBrowser.App.Views.ApprovalDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Bipin AI — Action Confirmation Required"
+        Width="460" SizeToContent="Height"
+        WindowStartupLocation="CenterOwner" ResizeMode="NoResize"
+        Background="{DynamicResource BgPrimaryBrush}"
+        Foreground="{DynamicResource TextPrimaryBrush}">
+    <Border Padding="22" BorderBrush="{DynamicResource BorderSubtleBrush}" BorderThickness="1">
+        <StackPanel>
+            <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
+                <Border Width="34" Height="34" CornerRadius="10" Background="#33F59E0B" Margin="0,0,12,0">
+                    <TextBlock Text="&#xE7BA;" FontFamily="Segoe MDL2 Assets" FontSize="16" Foreground="#F59E0B"
+                               HorizontalAlignment="Center" VerticalAlignment="Center" />
+                </Border>
+                <StackPanel VerticalAlignment="Center">
+                    <TextBlock Text="Confirm Agent Action" FontSize="16" FontWeight="SemiBold" />
+                    <TextBlock x:Name="ActionTitleText" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" />
+                </StackPanel>
+            </StackPanel>
+
+            <TextBlock x:Name="ReasonText" TextWrapping="Wrap" FontSize="12.5"
+                       Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,12" />
+
+            <Border Background="{DynamicResource BgElevatedBrush}" CornerRadius="8" Padding="12" Margin="0,0,0,16"
+                    BorderBrush="{DynamicResource BorderSubtleBrush}" BorderThickness="1">
+                <StackPanel>
+                    <TextBlock Text="Action Details" FontSize="11" FontWeight="SemiBold"
+                               Foreground="{DynamicResource AccentPrimaryBrush}" Margin="0,0,0,4" />
+                    <TextBlock x:Name="DetailsText" TextWrapping="Wrap" FontSize="12"
+                               Foreground="{DynamicResource TextPrimaryBrush}" />
+                </StackPanel>
+            </Border>
+
+            <TextBlock Text="This approval check is enforced in application code outside the AI model."
+                       FontSize="10.5" Foreground="{DynamicResource TextMutedBrush}" Margin="0,0,0,16" />
+
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                <Button Content="Deny" Style="{StaticResource SecondaryButtonStyle}" Width="90" Margin="0,0,8,0"
+                        Click="OnDenyClick" IsCancel="True" />
+                <Button Content="Approve Action" Style="{StaticResource PrimaryButtonStyle}" MinWidth="120"
+                        Click="OnApproveClick" IsDefault="True" />
+            </StackPanel>
+        </StackPanel>
+    </Border>
+</Window>

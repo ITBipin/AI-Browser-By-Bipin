@@ -1,0 +1,37 @@
+<Window x:Class="AIBrowser.App.Views.CloudConsentDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Cloud AI Data Sharing Notice"
+        Width="480" SizeToContent="Height"
+        WindowStartupLocation="CenterOwner" ResizeMode="NoResize"
+        Background="{DynamicResource BgPrimaryBrush}"
+        Foreground="{DynamicResource TextPrimaryBrush}">
+    <Border Padding="22" BorderBrush="{DynamicResource BorderSubtleBrush}" BorderThickness="1">
+        <StackPanel>
+            <TextBlock Text="Cloud AI Data Sharing" FontSize="17" FontWeight="SemiBold" Margin="0,0,0,8" />
+            <TextBlock x:Name="ProviderText" FontSize="12.5" Foreground="{DynamicResource AccentPrimaryBrush}" Margin="0,0,0,10" />
+            <TextBlock TextWrapping="Wrap" FontSize="12.5" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,12"
+                       Text="You are about to send your prompt and (if enabled) bounded readable webpage text to an external cloud AI provider." />
+
+            <Border Background="{DynamicResource BgElevatedBrush}" CornerRadius="8" Padding="12" Margin="0,0,0,12">
+                <StackPanel>
+                    <TextBlock Text="What IS sent:" FontSize="11.5" FontWeight="SemiBold" Margin="0,0,0,3" />
+                    <TextBlock Text="• Your prompt and recent conversation turns" FontSize="11.5" Foreground="{DynamicResource TextSecondaryBrush}" />
+                    <TextBlock Text="• Page title, URL, headings, and filtered visible text (when page context is enabled)" FontSize="11.5" Foreground="{DynamicResource TextSecondaryBrush}" />
+                    <TextBlock Text="What is NEVER sent automatically:" FontSize="11.5" FontWeight="SemiBold" Margin="0,8,0,3" />
+                    <TextBlock Text="• Password fields, cookies, auth tokens, browser credentials, or private history" FontSize="11.5" Foreground="{DynamicResource SuccessBrush}" />
+                </StackPanel>
+            </Border>
+
+            <CheckBox x:Name="RememberCheck" Content="Remember my consent for this cloud provider"
+                      Foreground="{DynamicResource TextSecondaryBrush}" FontSize="12" Margin="0,0,0,16" />
+
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                <Button Content="Cancel" Style="{StaticResource SecondaryButtonStyle}" Width="90" Margin="0,0,8,0"
+                        Click="OnCancelClick" IsCancel="True" />
+                <Button Content="Allow &amp; Continue" Style="{StaticResource PrimaryButtonStyle}" MinWidth="130"
+                        Click="OnAllowClick" IsDefault="True" />
+            </StackPanel>
+        </StackPanel>
+    </Border>
+</Window>

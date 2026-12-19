@@ -1,0 +1,14 @@
+bin/
+obj/
+publish/
+artifacts/
+*.user
+*.suo
+.vs/
+.vscode/
+*.log
+*.db
+*.db-shm
+*.db-wal
+vault.dat
+TestResults/

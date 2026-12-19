@@ -1,0 +1,34 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <ProjectReference Include="..\AIBrowser.Core\AIBrowser.Core.csproj" />
+    <ProjectReference Include="..\AIBrowser.Browser\AIBrowser.Browser.csproj" />
+    <ProjectReference Include="..\AIBrowser.AI\AIBrowser.AI.csproj" />
+    <ProjectReference Include="..\AIBrowser.Infrastructure\AIBrowser.Infrastructure.csproj" />
+    <ProjectReference Include="..\AIBrowser.Shared\AIBrowser.Shared.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="10.*" />
+    <PackageReference Include="Microsoft.Extensions.Http" Version="10.*" />
+    <PackageReference Include="Microsoft.Web.WebView2" Version="1.0.4402.50" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Resource Include="Resources\app-icon.png" />
+    <Resource Include="Resources\app.ico" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+    <ApplicationIcon>Resources\app.ico</ApplicationIcon>
+    <AssemblyName>AIBrowser</AssemblyName>
+    <AssemblyTitle>AI Browser By Bipin</AssemblyTitle>
+    <Description>Modern Chromium/WebView2 desktop browser with built-in Bipin AI assistant.</Description>
+  </PropertyGroup>
+
+</Project>

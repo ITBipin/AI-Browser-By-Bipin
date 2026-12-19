@@ -1,0 +1,174 @@
+<Window x:Class="AIBrowser.App.Views.SettingsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Settings — AI Browser By Bipin"
+        Width="780" Height="640" MinWidth="680" MinHeight="520"
+        WindowStartupLocation="CenterOwner"
+        Icon="/Resources/app.ico"
+        Background="{DynamicResource BgPrimaryBrush}"
+        Foreground="{DynamicResource TextPrimaryBrush}">
+    <Grid Margin="16">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
+            <Image Source="/Resources/app-icon.png" Width="28" Height="28" Margin="0,0,10,0" />
+            <TextBlock Text="Settings" FontSize="20" FontWeight="SemiBold" VerticalAlignment="Center" />
+            <TextBlock Text="  •  AI Browser By Bipin" FontSize="12.5" Foreground="{DynamicResource TextMutedBrush}" VerticalAlignment="Center" />
+        </StackPanel>
+
+        <TabControl Grid.Row="1" Background="{DynamicResource BgSecondaryBrush}"
+                    BorderBrush="{DynamicResource BorderSubtleBrush}" BorderThickness="1">
+            <!-- GENERAL -->
+            <TabItem Header="General">
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <StackPanel Margin="20" MaxWidth="560" HorizontalAlignment="Left">
+                        <TextBlock Text="Search Engine" FontWeight="SemiBold" Margin="0,0,0,5" />
+                        <ComboBox x:Name="SearchEngineCombo" DisplayMemberPath="Name" Style="{StaticResource ModernComboBoxStyle}" Margin="0,0,0,14" />
+
+                        <TextBlock Text="Home Page" FontWeight="SemiBold" Margin="0,0,0,5" />
+                        <TextBox x:Name="HomePageBox" Style="{StaticResource ModernTextBoxStyle}" Margin="0,0,0,14" />
+
+                        <TextBlock Text="Default Download Directory" FontWeight="SemiBold" Margin="0,0,0,5" />
+                        <TextBox x:Name="DownloadDirBox" Style="{StaticResource ModernTextBoxStyle}" Margin="0,0,0,14" />
+
+                        <CheckBox x:Name="RestoreSessionCheck" Content="Restore open tabs on startup"
+                                  Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,0,0,8" />
+                        <CheckBox x:Name="ConfirmCloseTabsCheck" Content="Warn before closing a window with multiple tabs"
+                                  Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,0,0,8" />
+                        <CheckBox x:Name="ShowBookmarksBarCheck" Content="Show bookmarks bar"
+                                  Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,0,0,8" />
+                    </StackPanel>
+                </ScrollViewer>
+            </TabItem>
+
+            <!-- APPEARANCE -->
+            <TabItem Header="Appearance">
+                <StackPanel Margin="20" MaxWidth="500" HorizontalAlignment="Left">
+                    <TextBlock Text="Theme" FontWeight="SemiBold" Margin="0,0,0,6" />
+                    <ComboBox x:Name="ThemeCombo" Style="{StaticResource ModernComboBoxStyle}" Margin="0,0,0,14">
+                        <ComboBoxItem Content="Dark" Tag="Dark" />
+                        <ComboBoxItem Content="Light" Tag="Light" />
+                    </ComboBox>
+
+                    <TextBlock Text="Default Zoom Level (%)" FontWeight="SemiBold" Margin="0,0,0,6" />
+                    <TextBox x:Name="ZoomBox" Style="{StaticResource ModernTextBoxStyle}" Width="120" HorizontalAlignment="Left" Margin="0,0,0,14" />
+
+                    <CheckBox x:Name="ShowClockCheck" Content="Show date and time on New Tab Dashboard"
+                              Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,0,0,8" />
+                </StackPanel>
+            </TabItem>
+
+            <!-- PRIVACY -->
+            <TabItem Header="Privacy &amp; Security">
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <StackPanel Margin="20" MaxWidth="560" HorizontalAlignment="Left">
+                        <TextBlock Text="Website Permissions (secure defaults: denied)" FontWeight="SemiBold" Margin="0,0,0,8" />
+                        <CheckBox x:Name="AllowMicCheck" Content="Allow websites to request Microphone access" Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,0,0,6" />
+                        <CheckBox x:Name="AllowCameraCheck" Content="Allow websites to request Camera access" Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,0,0,6" />
+                        <CheckBox x:Name="AllowGeoCheck" Content="Allow websites to request Geolocation access" Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,0,0,6" />
+                        <CheckBox x:Name="AllowNotifCheck" Content="Allow websites to show Notifications" Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,0,0,16" />
+
+                        <TextBlock Text="Data Management" FontWeight="SemiBold" Margin="0,0,0,8" />
+                        <WrapPanel>
+                            <Button Content="Clear History" Style="{StaticResource SecondaryButtonStyle}" Click="OnClearHistory" Margin="0,0,8,8" />
+                            <Button Content="Clear AI Conversations" Style="{StaticResource SecondaryButtonStyle}" Click="OnClearAI" Margin="0,0,8,8" />
+                            <Button Content="Backup Database..." Style="{StaticResource SecondaryButtonStyle}" Click="OnBackupDb" Margin="0,0,8,8" />
+                            <Button Content="Clear Logs" Style="{StaticResource SecondaryButtonStyle}" Click="OnClearLogs" Margin="0,0,8,8" />
+                        </WrapPanel>
+                    </StackPanel>
+                </ScrollViewer>
+            </TabItem>
+
+            <!-- AI -->
+            <TabItem Header="Bipin AI">
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <StackPanel Margin="20" MaxWidth="580" HorizontalAlignment="Left">
+                        <CheckBox x:Name="AIEnabledCheck" Content="Enable Bipin AI assistant (normal browsing always works without AI)"
+                                  Foreground="{DynamicResource TextPrimaryBrush}" FontWeight="SemiBold" Margin="0,0,0,14" />
+
+                        <TextBlock Text="Active AI Provider" FontWeight="SemiBold" Margin="0,0,0,5" />
+                        <ComboBox x:Name="AIProviderCombo" Style="{StaticResource ModernComboBoxStyle}" Margin="0,0,0,12">
+                            <ComboBoxItem Content="Ollama (Local AI — Recommended for privacy)" Tag="Ollama" />
+                            <ComboBoxItem Content="OpenAI (Cloud — API key required)" Tag="OpenAI" />
+                            <ComboBoxItem Content="Azure OpenAI (Cloud — API key required)" Tag="AzureOpenAI" />
+                            <ComboBoxItem Content="Disabled" Tag="None" />
+                        </ComboBox>
+
+                        <TextBlock Text="Max Webpage Context Characters" FontWeight="SemiBold" Margin="0,0,0,5" />
+                        <TextBox x:Name="MaxContextBox" Style="{StaticResource ModernTextBoxStyle}" Width="140" HorizontalAlignment="Left" Margin="0,0,0,12" />
+
+                        <CheckBox x:Name="StreamingCheck" Content="Stream AI responses token-by-token" Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,0,0,6" />
+                        <CheckBox x:Name="AutoContextCheck" Content="Include active webpage text by default in Ask Mode" Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,0,0,6" />
+                        <CheckBox x:Name="CloudConsentCheck" Content="Remember cloud AI data-sharing consent" Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,0,0,16" />
+
+                        <Border Background="{DynamicResource BgElevatedBrush}" CornerRadius="8" Padding="14" Margin="0,0,0,12">
+                            <StackPanel>
+                                <TextBlock Text="Ollama Local AI" FontWeight="SemiBold" Foreground="{DynamicResource AccentPrimaryBrush}" Margin="0,0,0,6" />
+                                <TextBlock Text="Endpoint URL" FontSize="11.5" Margin="0,0,0,4" />
+                                <TextBox x:Name="OllamaEndpointBox" Style="{StaticResource ModernTextBoxStyle}" Margin="0,0,0,8" />
+                                <StackPanel Orientation="Horizontal">
+                                    <Button Content="Test Ollama Connection" Style="{StaticResource SecondaryButtonStyle}" Click="OnTestOllama" />
+                                    <TextBlock x:Name="OllamaStatusText" Margin="10,0,0,0" VerticalAlignment="Center" FontSize="11.5" Foreground="{DynamicResource TextSecondaryBrush}" />
+                                </StackPanel>
+                            </StackPanel>
+                        </Border>
+
+                        <Border Background="{DynamicResource BgElevatedBrush}" CornerRadius="8" Padding="14" Margin="0,0,0,12">
+                            <StackPanel>
+                                <TextBlock Text="OpenAI (Optional — Key stored encrypted via Windows DPAPI)" FontWeight="SemiBold" Foreground="{DynamicResource AccentPrimaryBrush}" Margin="0,0,0,6" />
+                                <TextBlock Text="API Key (leave blank to keep existing key)" FontSize="11.5" Margin="0,0,0,4" />
+                                <PasswordBox x:Name="OpenAIKeyBox" Style="{StaticResource ModernPasswordBoxStyle}" Margin="0,0,0,8" />
+                                <TextBlock Text="Endpoint" FontSize="11.5" Margin="0,0,0,4" />
+                                <TextBox x:Name="OpenAIEndpointBox" Style="{StaticResource ModernTextBoxStyle}" Margin="0,0,0,8" />
+                                <TextBlock x:Name="OpenAIKeyStatusText" FontSize="11" Foreground="{DynamicResource TextMutedBrush}" />
+                            </StackPanel>
+                        </Border>
+
+                        <Border Background="{DynamicResource BgElevatedBrush}" CornerRadius="8" Padding="14">
+                            <StackPanel>
+                                <TextBlock Text="Azure OpenAI (Optional — Key stored encrypted via Windows DPAPI)" FontWeight="SemiBold" Foreground="{DynamicResource AccentPrimaryBrush}" Margin="0,0,0,6" />
+                                <TextBlock Text="Endpoint URL (https://...openai.azure.com)" FontSize="11.5" Margin="0,0,0,4" />
+                                <TextBox x:Name="AzureEndpointBox" Style="{StaticResource ModernTextBoxStyle}" Margin="0,0,0,8" />
+                                <TextBlock Text="Deployment Name" FontSize="11.5" Margin="0,0,0,4" />
+                                <TextBox x:Name="AzureDeploymentBox" Style="{StaticResource ModernTextBoxStyle}" Margin="0,0,0,8" />
+                                <TextBlock Text="API Version" FontSize="11.5" Margin="0,0,0,4" />
+                                <TextBox x:Name="AzureApiVersionBox" Style="{StaticResource ModernTextBoxStyle}" Margin="0,0,0,8" />
+                                <TextBlock Text="API Key (leave blank to keep existing key)" FontSize="11.5" Margin="0,0,0,4" />
+                                <PasswordBox x:Name="AzureKeyBox" Style="{StaticResource ModernPasswordBoxStyle}" Margin="0,0,0,6" />
+                                <TextBlock x:Name="AzureKeyStatusText" FontSize="11" Foreground="{DynamicResource TextMutedBrush}" />
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+                </ScrollViewer>
+            </TabItem>
+
+            <!-- ABOUT -->
+            <TabItem Header="About">
+                <StackPanel Margin="24" HorizontalAlignment="Left" MaxWidth="560">
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,16">
+                        <Image Source="/Resources/app-icon.png" Width="64" Height="64" Margin="0,0,16,0" />
+                        <StackPanel VerticalAlignment="Center">
+                            <TextBlock Text="AI Browser" FontSize="26" FontWeight="Bold" />
+                            <TextBlock Text="By Bipin" FontSize="14" Foreground="{DynamicResource AccentPrimaryBrush}" FontWeight="SemiBold" />
+                            <TextBlock x:Name="VersionText" FontSize="12" Foreground="{DynamicResource TextMutedBrush}" />
+                        </StackPanel>
+                    </StackPanel>
+                    <TextBlock TextWrapping="Wrap" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,12"
+                               Text="An independent Windows desktop browser powered by Microsoft Edge WebView2 (Chromium) and Bipin AI. Built with .NET 10, WPF, MVVM, SQLite, EF Core, Serilog, and Windows DPAPI credential protection." />
+                    <TextBlock x:Name="RuntimeText" FontSize="12" Foreground="{DynamicResource SuccessBrush}" Margin="0,0,0,12" />
+                    <TextBlock Text="Developer / Publisher: Bipin Bihari" FontSize="12.5" FontWeight="SemiBold" />
+                    <TextBlock Text="Not affiliated with Google Chrome or Google LLC." FontSize="11.5" Foreground="{DynamicResource TextMutedBrush}" Margin="0,4,0,0" />
+                </StackPanel>
+            </TabItem>
+        </TabControl>
+
+        <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,14,0,0">
+            <Button Content="Cancel" Style="{StaticResource SecondaryButtonStyle}" Width="90" Margin="0,0,8,0" IsCancel="True" />
+            <Button Content="Save Settings" Style="{StaticResource PrimaryButtonStyle}" Width="125" Click="OnSaveClick" />
+        </StackPanel>
+    </Grid>
+</Window>
